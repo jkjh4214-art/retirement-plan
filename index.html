@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퇴직금 세금 계산기 — 퇴직소득세·실수령액·IRP 연금수령 30~50% 감면 | 퇴직플랜</title>
+<meta name="description" content="퇴직급여와 근속연수를 넣으면 근속연수공제·환산급여공제·기본세율로 퇴직소득세와 지방소득세, 실수령액을 계산하고, IRP로 받아 연금수령할 때의 2026년 3단계 감면(1~10년차 30%·11~20년차 40%·21년차부터 50%)과 연금수령한도 초과 여부까지 한 화면에서 비교합니다. 300만 원 초과 IRP 의무 이전, 일시금과의 절세액 차이를 바로 확인하세요.">
+<meta name="keywords" content="퇴직금 세금 계산기, 퇴직소득세 계산, 퇴직소득세율, 근속연수공제, 환산급여공제, 퇴직금 실수령액, IRP 연금수령, 퇴직소득세 30% 감면, 40% 감면, 50% 감면, 연금수령한도 120%, 11 - 연금수령연차, 300만원 IRP 의무이전, 퇴직플랜">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="tldR3Ye_xc5_NdtmMdgGuYQ8KIDD53MluiDKv1t4-3Y">
+<meta name="naver-site-verification" content="cfa4a30b9a286ac59415d08c323de349792c9cec">
+<meta name="author" content="RetirementPlan">
+<meta name="theme-color" content="#1d4e89" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1218" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jkjh4214-art.github.io/retirement-plan/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css?v=20261218a">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퇴직플랜 RetirementPlan">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금 세금·IRP 연금수령 절세 계산기 — 퇴직플랜">
+<meta property="og:description" content="퇴직소득세와 실수령액, IRP 연금수령 시 30%·40%·50% 감면과 연금수령한도 초과까지 한 화면에서. 일시금과 나란히 비교합니다.">
+<meta property="og:url" content="https://jkjh4214-art.github.io/retirement-plan/">
+<meta property="og:image" content="https://jkjh4214-art.github.io/retirement-plan/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퇴직플랜 — 퇴직금 세금·IRP 연금수령 절세 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직금 실수령액·퇴직소득세·IRP 연금수령 계산기">
+<meta name="twitter:description" content="근속연수공제·환산급여공제로 퇴직소득세를 계산하고, IRP 연금수령 3단계 감면(30·40·50%)과 한도 초과를 함께 봅니다.">
+<meta name="twitter:image" content="https://jkjh4214-art.github.io/retirement-plan/og-cover.png">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ELPQWRYY4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ELPQWRYY4');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "퇴직플랜 — 퇴직금 세금·IRP 연금수령 절세 계산기",
+  "alternateName": "RetirementPlan Korea severance tax and IRP pension withdrawal calculator",
+  "url": "https://jkjh4214-art.github.io/retirement-plan/",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Retirement tax calculator",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "퇴직급여와 근속연수로 근속연수공제·환산급여공제·기본세율을 적용해 퇴직소득세와 지방소득세, 실수령액을 계산하고, IRP에 이전해 연금으로 받을 때의 2026년 감면(연금 실제 수령연차 10년 이하 30%, 20년 이하 40%, 20년 초과 50%)과 연금수령한도(평가액 ÷ (11 - 연금수령연차) × 120%) 초과분의 100% 과세까지 비교하는 무료 웹 도구입니다.",
+  "featureList": [
+    "퇴직소득세 — 근속연수공제·환산급여·환산급여공제·기본세율 8단계, 지방소득세 10%",
+    "퇴직금 실수령액과 실효세율",
+    "IRP 연금수령 3단계 감면 — 실제 수령연차 10년 이하 30%, 20년 이하 40%, 20년 초과 50%",
+    "연금수령한도 — 평가액 ÷ (11 - 연금수령연차) × 120%, 11년차 이상 한도 없음",
+    "한도 초과 인출분 연금외수령 100% 과세 경고",
+    "한도 연차와 실제 수령연차 분리(개시를 미룬 경우)",
+    "일시금 vs IRP 연금수령 절세액 비교, 수령기간 5·10·15·20·25·30년 비교",
+    "근속연수 1년 미만 올림, 2012년 이전 근무분·임원 한도 안내",
+    "결과 이미지(1080×1350) 저장과 조건 링크 공유"
+  ],
+  "publisher": { "@type": "Organization", "name": "RetirementPlan" }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ── 히어로 ───────────────────────────────────────────── -->
+  <header class="hero">
+    <div class="brand"><span class="dot">퇴</span> 퇴직플랜 <span class="brand-en">RetirementPlan</span></div>
+    <h1>퇴직금, <span class="hl">세금 얼마 떼고 얼마 받나</span> — 일시금과 IRP 연금수령을 나란히</h1>
+    <p class="lead">퇴직급여와 근속연수를 넣으면 <strong>근속연수공제 → 환산급여 → 환산급여공제 → 기본세율</strong> 순서로 <strong>퇴직소득세</strong>와 <strong>지방소득세</strong>, <strong>실수령액</strong>을 계산합니다. 이어서 IRP로 받아 나눠 찾을 때의 <strong>2026년 3단계 감면</strong>(1~10년차 30% · 11~20년차 40% · 21년차부터 50%)과 <strong>연금수령한도</strong>를 넘겨 찾으면 감면이 사라지는 지점까지 한 화면에서 비교합니다.</p>
+    <ul class="hero-facts">
+      <li><b>30%</b><span>연금 실제 수령연차 10년 이하 감면</span></li>
+      <li><b>40% · 50%</b><span>11~20년차 · 21년차부터 (2026.1.1 이후 수령분)</span></li>
+      <li><b>120%</b><span>연금수령한도 = 평가액 ÷ (11 - 연차) × 120%</span></li>
+    </ul>
+  </header>
+
+  <main>
+    <!-- ── 1. 입력 ─────────────────────────────────────────── -->
+    <section class="panel" id="sec-input">
+      <div class="panel-head">
+        <span class="step">1</span>
+        <h2>내 퇴직 조건을 넣어 주세요</h2>
+        <span class="asof" id="input-asof">2026년 귀속 기준</span>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="severance">퇴직급여액 (세전, 명예퇴직수당 포함)</label>
+        <input id="severance" type="text" inputmode="numeric" autocomplete="off" value="100000000" placeholder="예: 100000000">
+        <p class="hint">비과세 소득(장해보상금 등)은 빼고 넣으세요. IRP에 이미 넣은 개인납입분은 제외합니다.</p>
+      </div>
+
+      <div class="field two">
+        <div>
+          <label class="field-label" for="service-years">근속연수 (년)</label>
+          <input id="service-years" type="text" inputmode="numeric" autocomplete="off" value="10" placeholder="예: 10">
+        </div>
+        <div>
+          <label class="field-label" for="service-months">+ 개월</label>
+          <input id="service-months" type="text" inputmode="numeric" autocomplete="off" value="0" placeholder="0~11">
+        </div>
+      </div>
+      <p class="hint" id="years-note">1년 미만 기간은 1년으로 올려 계산합니다(소득세법 제48조 제1항).</p>
+
+      <div class="field two">
+        <div>
+          <label class="field-label" for="irp-years">IRP 연금으로 나눠 받을 기간</label>
+          <select id="irp-years">
+            <option value="5">5년</option>
+            <option value="10">10년</option>
+            <option value="15">15년</option>
+            <option value="20" selected>20년</option>
+            <option value="25">25년</option>
+            <option value="30">30년</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="wait-years">55세 이후 개시를 미룬 햇수</label>
+          <select id="wait-years">
+            <option value="0" selected>미루지 않음</option>
+            <option value="1">1년</option>
+            <option value="2">2년</option>
+            <option value="3">3년</option>
+            <option value="5">5년</option>
+            <option value="10">10년</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint">개시를 미루면 한도 계산의 연금수령연차는 그대로 쌓이지만, 감면 단계의 실제 수령연차는 실제로 받은 해부터 셉니다(시행령 제40조의2 제4항·제187조의3).</p>
+
+      <div class="field">
+        <span class="field-label">해당하면 체크해 주세요</span>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="ck-executive"> 임원으로 근무 (퇴직소득 한도 3배수·2배수 적용 대상)</label>
+          <label class="chk"><input type="checkbox" id="ck-pre2012"> 2012년 12월 31일 이전 근무분이 있음</label>
+        </div>
+      </div>
+
+      <div class="callout" id="input-error" hidden></div>
+    </section>
+
+    <!-- ── 2. 결과 ─────────────────────────────────────────── -->
+    <section class="panel result" id="sec-result">
+      <div class="panel-head">
+        <span class="step">2</span>
+        <h2>일시금과 IRP 연금수령 비교</h2>
+        <span class="asof" id="result-asof">2026년 귀속 · 현행 세법</span>
+      </div>
+
+      <div class="rec" id="rec">
+        <span class="rec-tag" id="rec-tag">요약</span>
+        <strong class="rec-title" id="rec-title">-</strong>
+        <p class="rec-text" id="rec-text">-</p>
+        <p class="rec-foot" id="rec-foot">-</p>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-label">일시금 퇴직소득세</span>
+          <span class="kpi-value" id="kpi-tax">-</span>
+          <span class="kpi-foot" id="kpi-tax-foot">소득세 + 지방소득세</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">일시금 실수령액</span>
+          <span class="kpi-value" id="kpi-net">-</span>
+          <span class="kpi-foot" id="kpi-net-foot">퇴직급여 − 세금</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label" id="kpi-irp-label">IRP 연금 총 세액</span>
+          <span class="kpi-value" id="kpi-irp">-</span>
+          <span class="kpi-foot" id="kpi-irp-foot">감면 반영</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">일시금 대비 절세액</span>
+          <span class="kpi-value" id="kpi-save">-</span>
+          <span class="kpi-foot" id="kpi-save-foot">같은 퇴직급여 기준</span>
+        </div>
+      </div>
+
+      <div class="warn-list" id="warn-list"></div>
+
+      <div class="share-btns">
+        <button type="button" class="btn primary" id="btn-card">결과 이미지 저장</button>
+        <button type="button" class="btn" id="btn-copy">요약 복사</button>
+        <button type="button" class="btn" id="btn-link">조건 링크 복사</button>
+      </div>
+      <p class="hint" id="share-msg">결과 이미지는 1080×1350 크기로 저장됩니다. 이름·주소는 담기지 않습니다.</p>
+    </section>
+
+    <!-- ── 3. 퇴직소득세 계산 근거 ──────────────────────────── -->
+    <section class="panel" id="sec-calc">
+      <div class="panel-head">
+        <span class="step">3</span>
+        <h2>퇴직소득세 계산 근거</h2>
+        <span class="asof" id="calc-asof">소득세법 제48조·제55조</span>
+      </div>
+
+      <div class="table-scroll">
+        <table id="calc-table">
+          <thead><tr><th>단계</th><th class="num">금액</th><th>계산 방법</th></tr></thead>
+          <tbody>
+            <tr><td>① 퇴직급여액</td><td class="num" id="bd-severance">-</td><td>비과세 소득 제외</td></tr>
+            <tr><td>② 근속연수</td><td class="num" id="bd-years">-</td><td>1년 미만은 1년으로 올림</td></tr>
+            <tr><td>③ 근속연수공제</td><td class="num" id="bd-svcded">-</td><td id="bd-svcded-note">근속연수 구간별</td></tr>
+            <tr><td>④ ①−③</td><td class="num" id="bd-taxable">-</td><td>공제 후 금액</td></tr>
+            <tr><td>⑤ 환산급여</td><td class="num" id="bd-converted">-</td><td>④ × 12 ÷ 근속연수</td></tr>
+            <tr><td>⑥ 환산급여공제</td><td class="num" id="bd-convded">-</td><td id="bd-convded-note">환산급여 구간별</td></tr>
+            <tr><td><b>⑦ 과세표준</b></td><td class="num" id="bd-base">-</td><td>⑤ − ⑥</td></tr>
+            <tr><td>⑧ 환산 산출세액</td><td class="num" id="bd-annual">-</td><td id="bd-annual-note">과세표준 × 기본세율 − 누진공제</td></tr>
+            <tr><td><b>⑨ 퇴직소득 산출세액</b></td><td class="num" id="bd-tax">-</td><td>⑧ ÷ 12 × 근속연수 (제55조 제2항)</td></tr>
+            <tr><td>⑩ 지방소득세</td><td class="num" id="bd-local">-</td><td>⑨ × 10% (원 미만 버림)</td></tr>
+            <tr><td><b>⑪ 총 세액</b></td><td class="num" id="bd-total">-</td><td>⑨ + ⑩</td></tr>
+            <tr><td><b>실수령액</b></td><td class="num" id="bd-net">-</td><td>① − ⑪</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note" id="calc-note">-</p>
+
+      <h3 class="sub-h">근속연수공제 (소득세법 제48조 제1항 제1호)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>근속연수</th><th>공제금액</th></tr></thead>
+          <tbody>
+            <tr id="row-svc-5"><td>5년 이하</td><td>100만 원 × 근속연수</td></tr>
+            <tr id="row-svc-10"><td>5년 초과 10년 이하</td><td>500만 원 + 200만 원 × (근속연수 − 5)</td></tr>
+            <tr id="row-svc-20"><td>10년 초과 20년 이하</td><td>1,500만 원 + 250만 원 × (근속연수 − 10)</td></tr>
+            <tr id="row-svc-99"><td>20년 초과</td><td>4,000만 원 + 300만 원 × (근속연수 − 20)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">환산급여공제와 기본세율</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>환산급여</th><th>공제금액</th></tr></thead>
+          <tbody>
+            <tr id="row-cv-800"><td>800만 원 이하</td><td>전액</td></tr>
+            <tr id="row-cv-7000"><td>800만 원 초과 7,000만 원 이하</td><td>800만 원 + 초과분 × 60%</td></tr>
+            <tr id="row-cv-10000"><td>7,000만 원 초과 1억 원 이하</td><td>4,520만 원 + 초과분 × 55%</td></tr>
+            <tr id="row-cv-30000"><td>1억 원 초과 3억 원 이하</td><td>6,170만 원 + 초과분 × 45%</td></tr>
+            <tr id="row-cv-99999"><td>3억 원 초과</td><td>1억 5,170만 원 + 초과분 × 35%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>과세표준</th><th class="num">세율</th><th class="num">누진공제</th></tr></thead>
+          <tbody>
+            <tr><td>1,400만 원 이하</td><td class="num">6%</td><td class="num">0원</td></tr>
+            <tr><td>1,400만 원 초과 5,000만 원 이하</td><td class="num">15%</td><td class="num">126만 원</td></tr>
+            <tr><td>5,000만 원 초과 8,800만 원 이하</td><td class="num">24%</td><td class="num">576만 원</td></tr>
+            <tr><td>8,800만 원 초과 1억 5,000만 원 이하</td><td class="num">35%</td><td class="num">1,544만 원</td></tr>
+            <tr><td>1억 5,000만 원 초과 3억 원 이하</td><td class="num">38%</td><td class="num">1,994만 원</td></tr>
+            <tr><td>3억 원 초과 5억 원 이하</td><td class="num">40%</td><td class="num">2,594만 원</td></tr>
+            <tr><td>5억 원 초과 10억 원 이하</td><td class="num">42%</td><td class="num">3,594만 원</td></tr>
+            <tr><td>10억 원 초과</td><td class="num">45%</td><td class="num">6,594만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">퇴직소득은 다른 소득과 합산하지 않고 분류과세합니다. 회사가 퇴직금을 지급할 때 위 세액을 원천징수하고 차액을 지급합니다.</p>
+    </section>
+
+    <!-- ── 4. IRP 연금수령 ─────────────────────────────────── -->
+    <section class="panel" id="sec-irp">
+      <div class="panel-head">
+        <span class="step">4</span>
+        <h2>IRP로 받아 연금수령하면</h2>
+        <span class="asof" id="irp-asof">감면 30% · 40% · 50%</span>
+      </div>
+
+      <div class="verdicts">
+        <article class="verdict" id="verdict-lump">
+          <header><span class="v-kind">일시금으로 받으면</span><span class="v-status" id="vs-lump">-</span></header>
+          <p class="v-line"><span class="v-label">퇴직소득세 + 지방소득세</span><b id="l-tax">-</b></p>
+          <p class="v-line"><span class="v-label">실수령액</span><b id="l-net">-</b></p>
+          <p class="v-gap" id="l-note">-</p>
+        </article>
+        <article class="verdict" id="verdict-irp">
+          <header><span class="v-kind">IRP 연금수령</span><span class="v-status" id="vs-irp">-</span></header>
+          <p class="v-line"><span class="v-label">총 세액 (감면 반영)</span><b id="i-tax">-</b></p>
+          <p class="v-line"><span class="v-label">실수령액</span><b id="i-net">-</b></p>
+          <p class="v-line"><span class="v-label">일시금 대비 절세액</span><b id="i-save">-</b></p>
+          <p class="v-gap" id="i-note">-</p>
+        </article>
+      </div>
+
+      <h3 class="sub-h">연차별 인출 계획 (연금수령한도 적용)</h3>
+      <div class="table-scroll">
+        <table id="year-table">
+          <thead>
+            <tr><th>연차</th><th class="num">연초 평가액</th><th class="num">한도</th><th class="num">인출</th><th class="num">한도 초과</th><th class="num">감면율</th><th class="num">세액</th><th class="num">세후 수령</th></tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note" id="year-note">-</p>
+
+      <h3 class="sub-h">수령기간별 총 세액 (같은 퇴직급여)</h3>
+      <div class="table-scroll">
+        <table id="span-table">
+          <thead><tr><th>수령기간</th><th class="num">총 세액</th><th class="num">일시금 대비</th><th class="num">한도 초과</th></tr></thead>
+          <tbody id="span-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">한도는 1년차 평가액의 12%부터 시작해 해마다 커집니다. 5년처럼 짧게 나누면 첫해 인출액이 한도를 넘어 감면이 사라지는 해가 생깁니다. 11년차부터는 한도 계산식 자체를 적용하지 않습니다.</p>
+    </section>
+
+    <!-- ── 5. 법령·기준 ─────────────────────────────────────── -->
+    <section class="panel" id="sec-law">
+      <div class="panel-head"><h2>법령·기준 요약 (2026-12-18 확인)</h2></div>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>항목</th><th>기준</th><th>근거</th></tr></thead>
+          <tbody>
+            <tr><td>퇴직소득공제</td><td>근속연수공제 → 환산급여 → 환산급여공제</td><td>소득세법 제48조</td></tr>
+            <tr><td>근속연수</td><td>1년 미만 기간은 1년으로</td><td>소득세법 제48조 제1항</td></tr>
+            <tr><td>퇴직소득 산출세액</td><td>(과세표준 × 기본세율) ÷ 12 × 근속연수</td><td>소득세법 제55조 제2항</td></tr>
+            <tr><td>지방소득세</td><td>퇴직소득세의 10%</td><td>지방세법 제103조의10</td></tr>
+            <tr><td>IRP 의무 이전</td><td>퇴직급여 300만 원 초과 시 IRP 계정으로 지급</td><td>근로자퇴직급여 보장법 제9조 제2항, 시행령 제9조 제3호</td></tr>
+            <tr><td>연금수령 감면</td><td>실제 수령연차 10년 이하 30% · 20년 이하 40% · 20년 초과 50% 감면</td><td>소득세법 제129조 제1항 제5호의3</td></tr>
+            <tr><td>연금수령한도</td><td>평가액 ÷ (11 − 연금수령연차) × 120%, 11년차 이상은 한도 없음</td><td>소득세법 시행령 제40조의2 제3항 제3호·제4항</td></tr>
+            <tr><td>한도 초과 인출</td><td>연금외수령으로 보아 감면 없이 100% 과세</td><td>소득세법 시행령 제40조의2 제5항</td></tr>
+            <tr><td>연금 실제 수령연차</td><td>실제로 연금을 받은 과세기간만 누적</td><td>소득세법 시행령 제187조의3</td></tr>
+            <tr><td>연금수령 요건</td><td>55세 이후 개시 신청 · 가입 5년 경과 (이연퇴직소득은 가입기간 요건 제외)</td><td>소득세법 시행령 제40조의2 제3항 제1호·제2호</td></tr>
+            <tr><td>임원 퇴직소득 한도</td><td>2012~2019년 근무분 3배 · 2020년 이후 근무분 2배</td><td>소득세법 제22조 제3항·제4항</td></tr>
+            <tr><td>2012년 이전 근무분</td><td>종전 규정(정률공제)으로 계산해 안분</td><td>소득세법 부칙(2014. 12. 23.)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">이 계산기가 하지 않는 것</h3>
+      <ul class="checks">
+        <li>IRP 개인납입분과 운용수익의 세금 — 연금소득세 3.3~5.5% 또는 연금외수령 시 기타소득세 16.5%로 따로 과세됩니다.</li>
+        <li>2012년 12월 31일 이전 근무분의 종전 규정 안분과 임원 퇴직소득 한도 초과분(근로소득 전환) — 해당되면 안내만 표시합니다.</li>
+        <li>중도 인출(부득이한 사유), 계좌 이전, 연금계좌 승계 — 금융기관과 세무 상담으로 확인하세요.</li>
+        <li>퇴직급여 자체의 산정(평균임금·근로기간) — 회사 규정과 근로자퇴직급여 보장법에 따릅니다.</li>
+      </ul>
+    </section>
+
+    <!-- ── 6. FAQ ──────────────────────────────────────────── -->
+    <section class="panel faq" id="sec-faq">
+      <div class="panel-head"><h2>자주 묻는 질문</h2></div>
+
+      <details>
+        <summary>퇴직금을 IRP로 받으면 세금이 바로 붙지 않나요?</summary>
+        <p>붙지 않습니다. 회사가 퇴직급여를 IRP 계정으로 넣어 주면 퇴직소득세를 떼지 않고 전액이 들어가며, 세금은 나중에 연금으로 찾을 때 붙습니다(과세이연). 300만 원을 넘으면 IRP 계정으로 지급하는 것이 원칙입니다(근로자퇴직급여 보장법 제9조 제2항).</p>
+      </details>
+
+      <details>
+        <summary>30%·40%·50% 감면은 어떻게 커지나요?</summary>
+        <p>연금을 실제로 받은 연차를 기준으로, 10년 이하이면 퇴직소득세의 70%만, 10년을 넘고 20년 이하이면 60%만, 20년을 넘으면 50%만 냅니다(소득세법 제129조 제1항 제5호의3). 60%·50% 구간은 2026년 1월 1일 이후 연금수령분부터 적용됩니다. 받지 않은 해는 실제 수령연차에 들어가지 않습니다(시행령 제187조의3).</p>
+      </details>
+
+      <details>
+        <summary>연금수령한도는 어떻게 계산하나요?</summary>
+        <p>과세기간 개시일 현재 평가액을 (11 − 연금수령연차)로 나눈 뒤 120%를 곱한 금액입니다(시행령 제40조의2 제3항 제3호). 1년차에는 평가액의 12%, 2년차에는 13.3%처럼 해마다 커지고, 11년차부터는 이 계산식 자체를 적용하지 않습니다. 한도를 넘겨 찾은 금액은 연금외수령으로 보아 감면이 적용되지 않습니다.</p>
+      </details>
+
+      <details>
+        <summary>한도 연차와 감면 연차가 다른가요?</summary>
+        <p>다릅니다. 한도에 쓰는 연금수령연차는 55세가 되어 연금을 받을 수 있게 된 과세기간부터 매년 쌓이지만, 감면 단계에 쓰는 실제 수령연차는 연금을 실제로 받은 과세기간만 셉니다. 개시를 몇 해 미루면 한도 연차는 올라가는데 감면 단계는 1년차에서 시작합니다.</p>
+      </details>
+
+      <details>
+        <summary>5년만 나눠 받으면 왜 세금이 더 나오나요?</summary>
+        <p>1년차 한도가 평가액의 12%인데 5년 분할이면 매년 20%를 찾게 되어 첫해부터 한도 초과분이 생깁니다. 한도 초과분은 100% 과세되어 감면을 받지 못하고, 감면 단계도 10년 이하 구간에 머뭅니다. 감면을 끝까지 받으려면 10년 이상 나눠 받는 편이 유리합니다.</p>
+      </details>
+
+      <details>
+        <summary>일시금으로 받는 것과 얼마나 차이가 나나요?</summary>
+        <p>위 3번 표의 총 세액과 4번의 절세액을 보면 됩니다. 예를 들어 퇴직급여 1억 원·근속 20년이면 일시금 세액은 소득세 112만 원 + 지방소득세 11만 2,000원이고, 20년 연금 분할이면 감면으로 80만 800원까지 줄어 43만 1,200원이 줄어듭니다.</p>
+      </details>
+
+      <details>
+        <summary>근속연수 1년 미만이면 어떻게 계산하나요?</summary>
+        <p>1년 미만 기간은 1년으로 올립니다(소득세법 제48조 제1항). 6개월 근속이면 근속연수 1년으로 계산합니다. 근무기간이 길수록 근속연수공제가 커져 세금이 줄어듭니다.</p>
+      </details>
+
+      <details>
+        <summary>임원은 계산이 다른가요?</summary>
+        <p>임원은 퇴직소득금액에 한도가 있습니다(소득세법 제22조 제3항). 2012~2019년 근무분은 총급여 연평균의 1/10 × 근무연수 × 3배, 2020년 이후 근무분은 2배까지 퇴직소득으로 인정되고 넘는 금액은 근로소득으로 과세됩니다. 이 계산기는 이 한도를 반영하지 않으므로, 임원이면 세무 상담을 함께 받으세요.</p>
+      </details>
+
+      <details>
+        <summary>IRP를 중간에 해지하면?</summary>
+        <p>연금이 아닌 연금외수령이 되어 감면이 전혀 적용되지 않습니다. 이연퇴직소득에는 퇴직소득세가 100% 붙고, 세액공제 받은 납입액과 운용수익에는 기타소득세 16.5%가 붙습니다.</p>
+      </details>
+    </section>
+
+    <section class="panel privacy" id="sec-privacy">
+      <h2>개인정보</h2>
+      <p>입력한 퇴직급여·근속연수는 기기 안에서만 계산되며 서버로 전송되지 않습니다 · 익명 방문 통계(GA4)만 집계. 이름·주민등록번호·주소는 받지 않으며, 공유 링크에는 숫자와 선택값만 담깁니다.</p>
+    </section>
+  </main>
+
+  <!-- 도구 링크 -->
+  <nav class="tool-links" aria-label="같은 곳에서 만든 도구">
+    <a class="tool-link" href="./" aria-current="page">
+      <span class="tl-tag">퇴직·연금</span>
+      <b>퇴직플랜</b>
+      <small>퇴직소득세·IRP 연금수령</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/pension-timing/">
+      <span class="tl-tag">연금·절세</span>
+      <b>수령플랜</b>
+      <small>국민연금 조기·연기 손익분기</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/pension-plan/">
+      <span class="tl-tag">연금·절세</span>
+      <b>연금플랜</b>
+      <small>연금저축·IRP·ISA 세액공제</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/health-plan/">
+      <span class="tl-tag">건강보험</span>
+      <b>건보플랜</b>
+      <small>피부양자 탈락·지역가입자</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/unemployment-plan/">
+      <span class="tl-tag">일·고용</span>
+      <b>실업급여플랜</b>
+      <small>구직급여·조기재취업·실업크레딧</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/yearend-card/">
+      <span class="tl-tag">연말정산</span>
+      <b>카드플랜</b>
+      <small>25% 문턱·카드 배분</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/welfare-plan/">
+      <span class="tl-tag">복지·지원금</span>
+      <b>복지급여플랜</b>
+      <small>2027 기초생활보장 수급자격</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/parking-compare/">
+      <span class="tl-tag">금리</span>
+      <b>금리플랜</b>
+      <small>파킹통장·예적금 세후 비교</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/mvno-rank/">
+      <span class="tl-tag">통신·요금</span>
+      <b>알뜰폰 순위표</b>
+      <small>실체감가 자동 순위</small>
+    </a>
+    <a class="tool-link" href="https://jkjh4214-art.github.io/kidsbenefit/">
+      <span class="tl-tag">아이 지원금</span>
+      <b>아이플랜</b>
+      <small>0~8세 지원금 타임라인</small>
+    </a>
+  </nav>
+
+  <footer>
+    <p>퇴직플랜 · 플랜랩(PlanLab) — 계산 결과는 참고용이며, 실제 세액은 회사 원천징수와 세무대리인 확인을 거쳐 확정됩니다.</p>
+    <p>근거: 소득세법 제22조·제48조·제55조·제129조, 같은 법 시행령 제40조의2·제187조의3, 근로자퇴직급여 보장법 제9조 및 시행령 제9조, 국세청 퇴직소득세 계산방법(2026-12-18 확인).</p>
+  </footer>
+</div>
+
+<script src="engine.js?v=20261218a"></script>
+<script src="app.js?v=20261218a"></script>
+</body>
+</html>

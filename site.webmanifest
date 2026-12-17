@@ -1,0 +1,19 @@
+{
+  "name": "퇴직플랜 — 퇴직금 세금·IRP 연금수령 절세 계산기",
+  "short_name": "퇴직플랜",
+  "description": "퇴직소득세·실수령액과 IRP 연금수령 30~50% 감면, 연금수령한도를 계산합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1d4e89",
+  "lang": "ko-KR",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
