@@ -28,8 +28,15 @@
   function manwon(v) {
     var n = Number(v) || 0;
     if (n === 0) return '0원';
-    var man = n / 10000;
-    return (Math.round(man * 10) / 10).toString().replace(/\.0$/, '') + '만 원';
+    if (n >= 100000000) {
+      var eok = n / 100000000;
+      return (Math.round(eok * 100) / 100).toString().replace(/\.0+$/, '') + '억 원';
+    }
+    if (n >= 10000) {
+      var man = n / 10000;
+      return (Math.round(man * 10) / 10).toString().replace(/\.0$/, '') + '만 원';
+    }
+    return comma(n) + '원';
   }
   function num(id) {
     var raw = String(val(id)).replace(/[^0-9]/g, '');
